@@ -1,0 +1,10 @@
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{display:flex;align-items:center;gap:8px;font:400 26px var(--serif)}
+.logo svg{width:26px;height:26px}
+.date{font:500 13px var(--mono);border:1px solid var(--line);border-radius:99px;padding:5px 11px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line)}
+.tabs button{display:flex;align-items:center;gap:8px;height:48px;font-weight:600;font-size:17px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs svg{width:20px;height:20px}
+.count{background:var(--am);color:#fff;font:600 12px var(--mono);border-radius:99px;padding:1px 7px}

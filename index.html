@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whistler glades plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glade Day">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+
+<div class="top" id="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 14h4l-3 5h14l-3-5h4z" fill="currentColor"/><rect x="11" y="19" width="2" height="3" fill="currentColor"/></svg>
+        Glade Day
+      </div>
+      <span class="date">SAT · DEC 19</span>
+    </div>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-plan" aria-selected="true" aria-controls="plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Plan</button>
+      <button role="tab" id="t-map" aria-selected="false" aria-controls="map">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>Map <span class="count" id="count"></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="plan" role="tabpanel" aria-labelledby="t-plan">
+<div class="wrap">
+  <section class="hero">
+    <div class="sky">
+      <div class="dots" aria-hidden="true"><i style="background:var(--am)"></i><i style="background:var(--md)"></i><i style="background:var(--pm)"></i></div>
+      <span class="when">FIRST CHAIR 9:00</span>
+      <svg viewBox="0 0 400 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 90V58l50-30 38 22 46-40 52 36 30-18 60 44 44-34 40 26 40-30v62z" fill="#fff" opacity=".55"/>
+        <path d="M0 90V70l70-26 40 20 60-30 70 40 50-22 60 26 50-20v32z" fill="var(--sheet)"/>
+      </svg>
+    </div>
+    <div class="hbody">
+      <div class="row"><span class="lbl">Today's line</span><span class="lbl">Whistler Blackcomb</span></div>
+      <h1>Mellow glades</h1>
+      <p class="sub">Fresh snow, spaced trees, and the quiet side of the crowds.</p>
+      <div class="stats">
+        <div class="stat"><div><span class="lbl">New snow</span><b>Light overnight</b></div><div class="gauge" style="--v:55%"></div></div>
+        <div class="stat"><div><span class="lbl">Temperature</span><b>18–27°F</b></div><div class="gauge" style="--v:78%"></div></div>
+        <div class="stat"><div><span class="lbl">Wind</span><b>Calm</b></div><div class="gauge" style="--v:88%"></div></div>
+        <div class="stat"><div><span class="lbl">Lifts</span><b>9:00–3:30</b></div><div class="gauge" style="--v:20%"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <h2>First moves</h2>
+    <p class="sub">From Tantalus Lodge to your first glade.</p>
+    <ol class="first">
+      <li><time>8:30</time><div><b>Walk to the Whistler Village Gondola</b><span>About 10 minutes. Get in line early, it's a holiday Saturday.</span></div></li>
+      <li><time>9:00</time><div><b>Ride it all the way to the Roundhouse</b><span>Stay on past the Olympic mid-station.</span></div></li>
+      <li><time>9:15</time><div><b>Ski over to the Emerald 6 Express</b><span>Start lapping stop 1.</span></div></li>
+    </ol>
+  </section>
+
+  <section class="sec">
+    <h2>Lift check</h2>
+    <p class="sub">Before 8 am, open the Epic app. Tap any lift that's closed.</p>
+    <div class="tiles" id="tiles"></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <h2>The day</h2>
+    <p class="sub">Tap a stop for directions. Then open it on the map.</p>
+    <div class="legs" aria-hidden="true">
+      <span><svg viewBox="0 0 28 6"><line x1="3" y1="3" x2="25" y2="3" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>Ski</span>
+      <span><svg viewBox="0 0 28 6"><line x1="3" y1="3" x2="25" y2="3" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 7"/></svg>Lift</span>
+      <span><svg viewBox="0 0 28 6"><line x1="2" y1="3" x2="26" y2="3" stroke="currentColor" stroke-width="4" stroke-dasharray="8 5"/></svg>Fallback</span>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section class="sec">
+    <h2>In the trees</h2>
+    <ul class="safety">
+      <li><b>Ride in pairs</b>Keep each other in sight. Tree wells are deep after new snow.</li>
+      <li><b>Never duck a rope</b>Every stop here is inside the boundary. Closed terrain gets your pass pulled.</li>
+      <li><b>Lines are approximate</b>Use the map to find the zone, then follow open runs.</li>
+      <li><b>Emergency</b>Whistler Blackcomb patrol: 604-935-5555</li>
+    </ul>
+  </section>
+  <p class="foot">Forecast as of Friday night. Base map: Whistler Blackcomb 2026/27 winter trail map. Routes drawn by Claude.</p>
+</div>
+</main>
+
+<section id="map" role="tabpanel" aria-labelledby="t-map" hidden>
+  <div class="chips" id="chips"></div>
+  <div class="mapbox" id="box">
+    <div class="load" id="load">Loading map…</div>
+    <div class="stage" id="stage">
+      <img id="img" src="map.jpg" alt="Whistler Blackcomb trail map with the day's routes drawn on it">
+      <svg id="ov" viewBox="0 0 1728 850" aria-hidden="true"></svg>
+    </div>
+    <div class="zoom">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">−</button>
+      <button id="zfit" class="fit" aria-label="Show whole map">FIT</button>
+      <button id="zcol" class="fit" aria-label="Toggle full map colors" aria-pressed="false">COLOR</button>
+    </div>
+  </div>
+  <div class="sheetx" id="sheet">
+    <div class="grab" aria-hidden="true"></div>
+    <div class="sh" id="shbody"></div>
+    <div class="nav"><button id="prev">Previous stop</button><button id="next">Next stop</button></div>
+  </div>
+</section>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
