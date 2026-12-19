@@ -8,3 +8,7 @@
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
 .tabs svg{width:20px;height:20px}
 .count{background:var(--am);color:#fff;font:600 12px var(--mono);border-radius:99px;padding:1px 7px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:10px 0 10px;background:var(--soft);border-radius:14px}
+.seg button{min-height:40px;border-radius:11px;font-weight:600;font-size:15px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button b{font:500 12px var(--mono)}
+.seg button[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 4px #0002}

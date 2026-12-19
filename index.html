@@ -30,7 +30,11 @@
       <button role="tab" id="t-plan" aria-selected="true" aria-controls="plan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Plan</button>
       <button role="tab" id="t-map" aria-selected="false" aria-controls="map">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>Map <span class="count" id="count"></span></button>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m3 7 6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/></svg>Map <span class="count" id="count">9</span></button>
+    </div>
+    <div class="seg" role="group" aria-label="Choose a plan">
+      <button data-plan="1" aria-pressed="true"><b>PLAN 1</b> Whistler only</button>
+      <button data-plan="2" aria-pressed="false"><b>PLAN 2</b> Both mountains</button>
     </div>
   </div>
 </div>
@@ -62,6 +66,15 @@
 
 <div class="wrap">
   <section class="sec">
+    <h2>Two ways to ski it</h2>
+    <p class="sub">Same morning. Pick where you spend the afternoon.</p>
+    <div class="plans">
+      <button class="pcard" data-plan="1" aria-pressed="true" style="--c:var(--blue)"><span class="pick">Plan 1</span><h3>Whistler only</h3><p>Less travel. Back to Symphony after lunch, easy laps on Emerald, then the Village Gondola down: 10 minutes to Tantalus.</p></button>
+      <button class="pcard" data-plan="2" aria-pressed="false" style="--c:var(--sun)"><span class="pick">Plan 2</span><h3>Both mountains</h3><p>More variety. Peak 2 Peak after lunch for 7th Heaven's gentle trees, then the Blackcomb Gondola down.</p></button>
+    </div>
+  </section>
+
+  <section class="sec">
     <h2>First moves</h2>
     <p class="sub">From Tantalus Lodge to your first glade.</p>
     <ol class="first">
@@ -71,7 +84,9 @@
     </ol>
   </section>
 
-  <section class="sec">
+</div>
+<div class="wrap">
+  <section class="sec lifts-js">
     <h2>Lift check</h2>
     <p class="sub">Before 8 am, open the Epic app. Tap any lift that's closed.</p>
     <div class="tiles" id="tiles"></div>

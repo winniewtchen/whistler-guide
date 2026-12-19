@@ -1,8 +1,8 @@
-// Lifts in the lift check, and their tile icons.
+// Lifts in the lift check (pl: only shown for that plan), and their tile icons.
 export const LIFTS=[
  {k:'sym',n:'Symphony',c:'var(--blue)'},
- {k:'7th',n:'7th Heaven',c:'var(--sun)'},
- {k:'cry',n:'Crystal',c:'var(--mdS)'},
+ {k:'7th',n:'7th Heaven',c:'var(--sun)',pl:2},
+ {k:'cry',n:'Crystal',c:'var(--mdS)',pl:2},
  {k:'har',n:'Harmony',c:'var(--amS)'}
 ];
 export const ICON={

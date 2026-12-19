@@ -49,8 +49,12 @@ async function refreshPage(cache) {
   const res = await fetch('/', { cache: 'no-store' });
   if (!res.ok) return;
   const html = await res.clone().text();
+  const before = await cache.match('/');
+  const changed = before && (await before.text()) !== html;
   await savePageFiles(cache, html);
   await cache.put('/', res);
+  // Tell open pages to reload onto the new version.
+  if (changed) for (const client of await self.clients.matchAll()) client.postMessage('updated');
 }
 
 self.addEventListener('fetch', (event) => {

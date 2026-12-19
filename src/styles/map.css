@@ -3,6 +3,7 @@
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none;flex:none}
 .chips button{flex:none;min-height:40px;border-radius:99px;padding:0 14px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--sheet)}
 .chips i{width:10px;height:10px;border-radius:50%}
+.chips button[hidden]{display:none}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .mapbox{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:#cfe0ef;cursor:grab}
 .stage{position:absolute;left:0;top:0;width:1728px;height:850px;transform-origin:0 0;will-change:transform}
